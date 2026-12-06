@@ -10,6 +10,45 @@ require-mod: true
 # where players can get the mod (shown in the kick message)
 mod-link: ""
 
+# Anti-cheat: kicks players using banned clients or mods. Edit the lists in game: /nbv > Anti-Cheat.
+anticheat:
+  enabled: true
+  # ops aren't checked (anyone with nbv.anticheat.bypass never is)
+  ops-bypass: true
+  kick-message: "&c[AntiCheat] &fUnapproved client modification detected: &e%reason%"
+  # 1. client brand: the name a client gives itself when joining; kicked if it contains one of these
+  brand-check: true
+  brands:
+    - "meteor"
+    - "wurst"
+    - "forge"
+    - "aristois"
+    - "liquidbounce"
+    - "future"
+    - "vape"
+  # 2. mod channels: network channels a mod registers when joining; kicked on an exact match
+  channel-check: true
+  channels:
+    - "litematica:main"
+    - "journeymap:common"
+    - "wurst:wurst"
+  # 3. mod probe: Modrinth project ids. A translation key is taken from each mod's newest Fabric jar, and a quick
+  # anvil check on joining shows whether the client has that mod.
+  mod-check: true
+  mods:
+    - "tweakeroo"
+    - "xaeros-minimap"
+    - "xaeros-world-map"
+    - "freecam"
+    - "wi-freecam"
+    - "camera-enhancements"
+    - "freecam_yannis_"
+    - "easy-freecam"
+    - "journeymap"
+    - "legacyfreecam"
+    - "aether-freecam"
+    - "xaeros-minimap-fair"
+
 # keeps the plugin up to date from the GitHub releases; a new build is downloaded and used after a restart.
 # The mod is kept on the same build by the server itself: an old mod gets the new one sent when joining.
 auto-update:

@@ -34,6 +34,7 @@ public final class NBV extends JavaPlugin implements Listener {
         Net.register(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getPluginManager().registerEvents(new Gui(), this);
+        AntiCheat.enable(this);
         Updater.enable(this);
     }
 
