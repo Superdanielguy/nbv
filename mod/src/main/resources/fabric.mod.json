@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "servercontrol",
+	"version": "${version}",
+	"name": "ServerControl",
+	"description": "Lets a server with the ServerControl plugin lock fog and block fullbright. Does nothing anywhere else.",
+	"authors": ["Superdanielguy"],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.servercontrol.mod.ServerControlMod"]
+	},
+	"mixins": ["servercontrol.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

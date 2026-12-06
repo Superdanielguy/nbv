@@ -1,0 +1,19 @@
+name: ServerControl
+version: '${version}'
+main: dev.servercontrol.ServerControl
+api-version: '26.2'
+description: Server-side control of client gameplay settings (fog, fullbright), enforced by the ServerControl mod.
+commands:
+  servercontrol:
+    description: Open the ServerControl settings
+    aliases: [sc]
+    permission: servercontrol.admin
+  scupdate:
+    description: Check for a new ServerControl build now
+    permission: servercontrol.admin
+permissions:
+  servercontrol.admin:
+    default: op
+  servercontrol.bypassmod:
+    description: Can join without the ServerControl mod
+    default: false

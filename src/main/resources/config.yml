@@ -1,0 +1,20 @@
+# ServerControl: what players' clients are allowed to do. Change these in game with /servercontrol (or /sc).
+
+# fog can't be thinned or removed (by Sodium Extra, BactroMod or any other mod): never less than vanilla
+fog-lock: true
+# no fullbright: brightness is capped at vanilla's max ("Bright"), and no night vision without the effect
+block-fullbright: true
+
+# players need the ServerControl mod to join (without it nothing above is enforced for them)
+require-mod: true
+# where players can get the mod (shown in the kick message)
+mod-link: ""
+
+# keeps the plugin up to date from the GitHub releases; a new build is downloaded and used after a restart.
+# The mod is kept on the same build by the server itself: an old mod gets the new one sent when joining.
+auto-update:
+  enabled: true
+  repo: "Superdanielguy/servercontrol"
+  check-minutes: 30
+  # only needed if the repo is private
+  token: ""

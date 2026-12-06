@@ -1,0 +1,8 @@
+.gradle/
+build/
+mod/.gradle/
+mod/build/
+paper-server/
+*.iml
+.idea/
+run/
