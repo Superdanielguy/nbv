@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "dev.servercontrol.mod.mixin",
+	"package": "dev.nbv.mod.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": ["FogRendererMixin", "LightmapMixin", "SodiumExtraFogMixin", "BactroModMixin"],
 	"injectors": { "defaultRequire": 1 }

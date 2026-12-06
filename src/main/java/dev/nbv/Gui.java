@@ -1,4 +1,4 @@
-package dev.servercontrol;
+package dev.nbv;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -15,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** /servercontrol: the settings menu (click a setting to switch it; it applies to everyone straight away) */
+/** /nbv: the settings menu (click a setting to switch it; it applies to everyone straight away) */
 public final class Gui implements Listener {
     static final int FOG = 11, BRIGHT = 13, MOD = 15;
 
@@ -26,14 +26,14 @@ public final class Gui implements Listener {
 
     public static void open(Player p) {
         Holder h = new Holder();
-        Inventory inv = Bukkit.createInventory(h, 27, Txt.c("&8ServerControl"));
+        Inventory inv = Bukkit.createInventory(h, 27, Txt.c("&8NBV"));
         h.inv = inv;
         fill(inv);
         p.openInventory(inv);
     }
 
     static void fill(Inventory inv) {
-        ServerControl pl = ServerControl.get();
+        NBV pl = NBV.get();
         ItemStack pane = item(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
         for (int i = 0; i < inv.getSize(); i++) inv.setItem(i, pane);
         inv.setItem(FOG, toggle(Material.WHITE_WOOL, "Fog Lock", pl.fogLock(), List.of(
@@ -45,7 +45,7 @@ public final class Gui implements Listener {
                 "&7(\"Bright\"), and no night vision",
                 "&7without the actual effect.")));
         inv.setItem(MOD, toggle(Material.COMMAND_BLOCK, "Require the Mod", pl.requireMod(), List.of(
-                "&7Players without the ServerControl mod",
+                "&7Players without the NBV mod",
                 "&7are kicked when they join.",
                 "&8(Without the mod, nothing here applies to them.)")));
         int modded = 0;
@@ -77,7 +77,7 @@ public final class Gui implements Listener {
     public void onClick(InventoryClickEvent e) {
         if (!(e.getInventory().getHolder() instanceof Holder) || !(e.getWhoClicked() instanceof Player p)) return;
         e.setCancelled(true);
-        if (e.getClickedInventory() != e.getInventory() || !p.hasPermission("servercontrol.admin")) return;
+        if (e.getClickedInventory() != e.getInventory() || !p.hasPermission("nbv.admin")) return;
         String key = switch (e.getSlot()) {
             case FOG -> "fog-lock";
             case BRIGHT -> "block-fullbright";
@@ -85,7 +85,7 @@ public final class Gui implements Listener {
             default -> null;
         };
         if (key == null) return;
-        ServerControl pl = ServerControl.get();
+        NBV pl = NBV.get();
         boolean now = !pl.getConfig().getBoolean(key, true);
         pl.getConfig().set(key, now);
         pl.saveConfig();

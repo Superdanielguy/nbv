@@ -1,4 +1,4 @@
-package dev.servercontrol.mod;
+package dev.nbv.mod;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -19,8 +19,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Keeps the mod up to date (settings in config/servercontrol-updater.properties). At launch it checks the repo's
- * latest "build-N" release; a newer ServerControlMod jar is downloaded next to this one as "*.jar.pending" (the game ignores that name), and when the game
+ * Keeps the mod up to date (settings in config/nbv-updater.properties). At launch it checks the repo's
+ * latest "build-N" release; a newer NBVMod jar is downloaded next to this one as "*.jar.pending" (the game ignores that name), and when the game
  * closes the old jar is swapped for it. So: a new build comes out, you relaunch, and you're on it.
  */
 public final class ModUpdater {
@@ -30,7 +30,7 @@ public final class ModUpdater {
 			.followRedirects(HttpClient.Redirect.NEVER).build();
 
 	static void start() {
-		Thread t = new Thread(() -> log(check()), "ServerControl updater");
+		Thread t = new Thread(() -> log(check()), "NBV updater");
 		t.setDaemon(true);
 		t.start();
 	}
@@ -41,15 +41,15 @@ public final class ModUpdater {
 			String r = check();
 			log(r);
 			reply.accept(r);
-		}, "ServerControl updater");
+		}, "NBV updater");
 		t.setDaemon(true);
 		t.start();
 	}
 
 	static void log(String s) {
-		System.out.println("[ServerControl updater] " + s);
+		System.out.println("[NBV updater] " + s);
 		// a new build is waiting: say so on screen too
-		if (s.contains("relaunch")) toast("ServerControl mod updated", s.replace("build", "Build"));
+		if (s.contains("relaunch")) toast("NBV mod updated", s.replace("build", "Build"));
 	}
 
 	/** a little popup in the corner of the screen */
@@ -81,7 +81,7 @@ public final class ModUpdater {
 
 	/** this mod's jar in the mods folder, or null when not running from one */
 	static Path myJar() {
-		Optional<ModContainer> me = FabricLoader.getInstance().getModContainer(ServerControlMod.ID);
+		Optional<ModContainer> me = FabricLoader.getInstance().getModContainer(NBVMod.ID);
 		if (me.isEmpty()) return null;
 		List<Path> paths = me.get().getOrigin().getPaths();
 		if (paths.isEmpty()) return null;
@@ -91,7 +91,7 @@ public final class ModUpdater {
 
 	/** the version of the mod's sources this jar was built from (stamped by CI) */
 	static String mySrc() {
-		try (var in = ModUpdater.class.getResourceAsStream("/servercontrol_src.txt")) {
+		try (var in = ModUpdater.class.getResourceAsStream("/nbv_src.txt")) {
 			return in == null ? "" : new String(in.readAllBytes(), StandardCharsets.UTF_8).trim();
 		} catch (IOException e) {
 			return "";
@@ -99,7 +99,7 @@ public final class ModUpdater {
 	}
 
 	static int myBuild() {
-		return FabricLoader.getInstance().getModContainer(ServerControlMod.ID).map(m -> build(m.getMetadata().getVersion().getFriendlyString())).orElse(0);
+		return FabricLoader.getInstance().getModContainer(NBVMod.ID).map(m -> build(m.getMetadata().getVersion().getFriendlyString())).orElse(0);
 	}
 
 	static void reply(int status, int b) {
@@ -149,7 +149,7 @@ public final class ModUpdater {
 		if (jar == null || all.length < 1000 || all[0] != 'P' || all[1] != 'K') return;
 		try {
 			Path mods = jar.getParent();
-			String name = "ServerControlMod-1.0." + b + ".jar";
+			String name = "NBVMod-1.0." + b + ".jar";
 			Path part = mods.resolve(name + ".part"), ready = mods.resolve(name + ".pending");
 			Files.write(part, all);
 			Files.move(part, ready, StandardCopyOption.REPLACE_EXISTING);
@@ -165,7 +165,7 @@ public final class ModUpdater {
 	/** looks for a newer build and downloads it; returns what happened */
 	static synchronized String check() {
 		try {
-			Optional<ModContainer> me = FabricLoader.getInstance().getModContainer(ServerControlMod.ID);
+			Optional<ModContainer> me = FabricLoader.getInstance().getModContainer(NBVMod.ID);
 			if (me.isEmpty()) return "the mod isn't loaded?";
 			List<Path> paths = me.get().getOrigin().getPaths();
 			if (paths.isEmpty()) return "can't find the mod's jar";
@@ -180,18 +180,18 @@ public final class ModUpdater {
 			int waiting = pending == null ? 0 : build(pending.getFileName().toString());
 			if (waiting > mine) swapOnExit(jar, pending);
 
-			Path cfgFile = FabricLoader.getInstance().getConfigDir().resolve("servercontrol-updater.properties");
+			Path cfgFile = FabricLoader.getInstance().getConfigDir().resolve("nbv-updater.properties");
 			java.util.Properties cfg = new java.util.Properties();
 			if (Files.exists(cfgFile)) try (var in = Files.newBufferedReader(cfgFile, StandardCharsets.UTF_8)) { cfg.load(in); }
 			else Files.writeString(cfgFile, """
-					# ServerControl mod auto-update: at launch it checks the repo's latest build and swaps it in when the game closes.
+					# NBV mod auto-update: at launch it checks the repo's latest build and swaps it in when the game closes.
 					# enabled=false turns it off. A token is only needed if the repo is private.
 					enabled=true
-					repo=Superdanielguy/servercontrol
+					repo=Superdanielguy/nbv
 					token=
 					""", StandardCharsets.UTF_8);
 			if (cfg.getProperty("enabled", "true").trim().equalsIgnoreCase("false")) return "auto-update is off";
-			String token = cfg.getProperty("token", "").trim(), repo = cfg.getProperty("repo", "Superdanielguy/servercontrol").trim();
+			String token = cfg.getProperty("token", "").trim(), repo = cfg.getProperty("repo", "Superdanielguy/nbv").trim();
 
 			HttpResponse<String> res = HTTP.send(api("https://api.github.com/repos/" + repo + "/releases/latest", token)
 					.header("Accept", "application/vnd.github+json").build(), HttpResponse.BodyHandlers.ofString());
@@ -203,7 +203,7 @@ public final class ModUpdater {
 			int latest = Integer.parseInt(tag.group(1));
 			if (latest <= mine) return "up to date (build " + mine + ")";
 			if (latest <= waiting) return "build " + waiting + " is downloaded already: relaunch the game to use it";
-			Matcher asset = Pattern.compile("\"url\"\\s*:\\s*\"(https://api\\.github\\.com/repos/[^\"]+/releases/assets/\\d+)\"[^{}]*?\"name\"\\s*:\\s*\"(ServerControlMod-[^\"]+\\.jar)\"").matcher(body);
+			Matcher asset = Pattern.compile("\"url\"\\s*:\\s*\"(https://api\\.github\\.com/repos/[^\"]+/releases/assets/\\d+)\"[^{}]*?\"name\"\\s*:\\s*\"(NBVMod-[^\"]+\\.jar)\"").matcher(body);
 			if (!asset.find()) return "build " + latest + " has no mod jar";
 			Path part = mods.resolve(asset.group(2) + ".part"), ready = mods.resolve(asset.group(2) + ".pending");
 			if (!download(asset.group(1), token, part)) { Files.deleteIfExists(part); return "downloading build " + latest + " failed"; }
@@ -218,7 +218,7 @@ public final class ModUpdater {
 		}
 	}
 
-	/** the build number at the end of a version / file name like 1.0.83 or ServerControlMod-1.0.83.jar.pending */
+	/** the build number at the end of a version / file name like 1.0.83 or NBVMod-1.0.83.jar.pending */
 	static int build(String s) {
 		Matcher m = Pattern.compile("(\\d+)(?:\\.jar)?(?:\\.pending)?$").matcher(s);
 		return m.find() ? Integer.parseInt(m.group(1)) : 0;
@@ -229,7 +229,7 @@ public final class ModUpdater {
 		try (var s = Files.list(mods)) {
 			for (Path p : (Iterable<Path>) s::iterator) {
 				String n = p.getFileName().toString();
-				if (n.startsWith("ServerControlMod-") && n.endsWith(".jar.pending") && (best == null || build(n) > build(best.getFileName().toString()))) best = p;
+				if (n.startsWith("NBVMod-") && n.endsWith(".jar.pending") && (best == null || build(n) > build(best.getFileName().toString()))) best = p;
 			}
 		}
 		return best;
@@ -238,7 +238,7 @@ public final class ModUpdater {
 	static HttpRequest.Builder api(String url, String token) {
 		HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(30))
 				.header("X-GitHub-Api-Version", "2022-11-28")
-				.header("User-Agent", "ServerControl-mod-updater");
+				.header("User-Agent", "NBV-mod-updater");
 		if (token != null && !token.isBlank()) b.header("Authorization", "Bearer " + token);
 		return b;
 	}
@@ -248,7 +248,7 @@ public final class ModUpdater {
 		if (res.statusCode() / 100 == 3) {
 			String loc = res.headers().firstValue("location").orElse(null);
 			if (loc == null) return false;
-			res = HTTP.send(HttpRequest.newBuilder(URI.create(loc)).timeout(Duration.ofMinutes(2)).header("User-Agent", "ServerControl-mod-updater").build(),
+			res = HTTP.send(HttpRequest.newBuilder(URI.create(loc)).timeout(Duration.ofMinutes(2)).header("User-Agent", "NBV-mod-updater").build(),
 					HttpResponse.BodyHandlers.ofFile(to));
 		}
 		if (res.statusCode() != 200 || Files.size(to) < 1000) return false;
@@ -278,16 +278,16 @@ public final class ModUpdater {
 			try {
 				if (System.getProperty("os.name", "").toLowerCase().contains("win")) {
 					// a copy of the Swap class outside the mods folder (this jar is the one being replaced)
-					Path dir = Path.of(System.getProperty("java.io.tmpdir"), "servercontrol-swap");
-					Path cls = dir.resolve("dev/servercontrol/mod/Swap.class");
+					Path dir = Path.of(System.getProperty("java.io.tmpdir"), "nbv-swap");
+					Path cls = dir.resolve("dev/nbv/mod/Swap.class");
 					Files.createDirectories(cls.getParent());
-					try (var in = ModUpdater.class.getResourceAsStream("/dev/servercontrol/mod/Swap.class")) {
+					try (var in = ModUpdater.class.getResourceAsStream("/dev/nbv/mod/Swap.class")) {
 						if (in == null) return;
 						Files.write(cls, in.readAllBytes());
 					}
 					String exe = ProcessHandle.current().info().command()
 							.orElse(Path.of(System.getProperty("java.home"), "bin", "javaw.exe").toString());
-					new ProcessBuilder(exe, "-cp", dir.toString(), "dev.servercontrol.mod.Swap",
+					new ProcessBuilder(exe, "-cp", dir.toString(), "dev.nbv.mod.Swap",
 							old.toAbsolutePath().toString(), pending.toAbsolutePath().toString(), fresh.toAbsolutePath().toString())
 							.redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
 				} else {
@@ -297,7 +297,7 @@ public final class ModUpdater {
 			} catch (Exception ignored) {
 				// the pending jar just stays put (the game ignores it) and the swap is tried again next time
 			}
-		}, "ServerControl update swap"));
+		}, "NBV update swap"));
 	}
 
 }

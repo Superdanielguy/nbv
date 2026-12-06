@@ -1,9 +1,9 @@
-package dev.servercontrol.mod;
+package dev.nbv.mod;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 
 /**
- * What the server's ServerControl plugin says this client may do (the same as Authority's ServerFog): on a server
+ * What the server's NBV plugin says this client may do (the same as Authority's ServerFog): on a server
  * with the plugin, both locks are on from the moment you join until the server says otherwise; in singleplayer and on
  * other servers nothing is touched.
  */
@@ -34,7 +34,7 @@ public final class Locks {
 		version++;
 	}
 
-	/** true while connected to a server with the ServerControl plugin */
+	/** true while connected to a server with the NBV plugin */
 	public static boolean forced() {
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
 		if (mc.getConnection() == null || mc.level == null) return false;
@@ -46,10 +46,10 @@ public final class Locks {
 		}
 	}
 
-	/** on a ServerControl server with the fog lock on: fog can't go below vanilla */
+	/** on a NBV server with the fog lock on: fog can't go below vanilla */
 	public static boolean fogLocked() { return fog && forced(); }
 
-	/** on a ServerControl server with the fullbright block on */
+	/** on a NBV server with the fullbright block on */
 	public static boolean brightLocked() { return bright && forced(); }
 
 	private static Object vanilla;

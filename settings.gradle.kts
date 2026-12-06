@@ -1,1 +1,1 @@
-rootProject.name = "ServerControl"
+rootProject.name = "NBV"

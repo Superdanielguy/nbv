@@ -1,14 +1,14 @@
-package dev.servercontrol.mod;
+package dev.nbv.mod;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
-/** raw bytes on the plugin's channels: servercontrol:net (server to mod) and servercontrol:reply (mod to server) */
+/** raw bytes on the plugin's channels: nbv:net (server to mod) and nbv:reply (mod to server) */
 public final class Payloads {
 	public record Net(byte[] data) implements CustomPacketPayload {
-		public static final Type<Net> TYPE = new Type<>(Identifier.fromNamespaceAndPath("servercontrol", "net"));
+		public static final Type<Net> TYPE = new Type<>(Identifier.fromNamespaceAndPath("nbv", "net"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Net> CODEC = StreamCodec.of((buf, p) -> buf.writeBytes(p.data()), buf -> {
 			byte[] b = new byte[buf.readableBytes()];
 			buf.readBytes(b);
@@ -18,7 +18,7 @@ public final class Payloads {
 	}
 
 	public record Reply(byte[] data) implements CustomPacketPayload {
-		public static final Type<Reply> TYPE = new Type<>(Identifier.fromNamespaceAndPath("servercontrol", "reply"));
+		public static final Type<Reply> TYPE = new Type<>(Identifier.fromNamespaceAndPath("nbv", "reply"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Reply> CODEC = StreamCodec.of((buf, p) -> buf.writeBytes(p.data()), buf -> {
 			byte[] b = new byte[buf.readableBytes()];
 			buf.readBytes(b);

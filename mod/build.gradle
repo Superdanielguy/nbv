@@ -2,7 +2,7 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-base { archivesName = 'ServerControlMod' }
+base { archivesName = 'NBVMod' }
 
 // 1.0.N, where N is the GitHub Actions build it came from (the updater compares these)
 version = '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')

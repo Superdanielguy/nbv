@@ -1,19 +1,19 @@
-name: ServerControl
+name: NBV
 version: '${version}'
-main: dev.servercontrol.ServerControl
+main: dev.nbv.NBV
 api-version: '26.2'
-description: Server-side control of client gameplay settings (fog, fullbright), enforced by the ServerControl mod.
+description: Server-side control of client gameplay settings (fog, fullbright), enforced by the NBV mod.
 commands:
-  servercontrol:
-    description: Open the ServerControl settings
+  nbv:
+    description: Open the NBV settings
     aliases: [sc]
-    permission: servercontrol.admin
-  scupdate:
-    description: Check for a new ServerControl build now
-    permission: servercontrol.admin
+    permission: nbv.admin
+  nbvupdate:
+    description: Check for a new NBV build now
+    permission: nbv.admin
 permissions:
-  servercontrol.admin:
+  nbv.admin:
     default: op
-  servercontrol.bypassmod:
-    description: Can join without the ServerControl mod
+  nbv.bypassmod:
+    description: Can join without the NBV mod
     default: false

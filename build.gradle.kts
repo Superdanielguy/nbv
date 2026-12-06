@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-group = "dev.servercontrol"
+group = "dev.nbv"
 // 1.0.N, where N is the GitHub Actions build it came from (the auto-updater compares these)
 version = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
 
@@ -32,5 +32,5 @@ tasks.processResources {
 }
 
 tasks.jar {
-    archiveFileName.set("ServerControl.jar")
+    archiveFileName.set("NBV.jar")
 }

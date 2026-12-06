@@ -5,4 +5,4 @@ pluginManagement {
 		gradlePluginPortal()
 	}
 }
-rootProject.name = 'servercontrolmod'
+rootProject.name = 'nbvmod'

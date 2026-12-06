@@ -1,4 +1,4 @@
-package dev.servercontrol;
+package dev.nbv;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -9,7 +9,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 
 /**
- * Talking to the mod. Server to mod on "servercontrol:net", mod to server on "servercontrol:reply"; each message is
+ * Talking to the mod. Server to mod on "nbv:net", mod to server on "nbv:reply"; each message is
  * an id byte then its data.
  *   1 locks (byte: bit 1 fog lock, bit 2 no fullbright)
  *   2 the mod build the server wants (int build, int size, utf source version)
@@ -17,7 +17,7 @@ import java.io.IOException;
  *   mod to server: 7 update status (int status, int their build)
  */
 public final class Net {
-    public static final String OUT = "servercontrol:net", IN = "servercontrol:reply";
+    public static final String OUT = "nbv:net", IN = "nbv:reply";
 
     interface Body { void write(DataOutputStream o) throws IOException; }
 
@@ -34,10 +34,10 @@ public final class Net {
     }
 
     static void send(Player p, byte[] data) {
-        p.sendPluginMessage(ServerControl.get(), OUT, data);
+        p.sendPluginMessage(NBV.get(), OUT, data);
     }
 
-    static void register(ServerControl pl) {
+    static void register(NBV pl) {
         Bukkit.getMessenger().registerOutgoingPluginChannel(pl, OUT);
         Bukkit.getMessenger().registerIncomingPluginChannel(pl, IN, (channel, p, data) -> {
             try (DataInputStream in = new DataInputStream(new java.io.ByteArrayInputStream(data))) {

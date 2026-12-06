@@ -1,4 +1,4 @@
-package dev.servercontrol.mod;
+package dev.nbv.mod;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -7,8 +7,8 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 
-public final class ServerControlMod implements ClientModInitializer {
-	public static final String ID = "servercontrol";
+public final class NBVMod implements ClientModInitializer {
+	public static final String ID = "nbv";
 
 	@Override
 	public void onInitializeClient() {

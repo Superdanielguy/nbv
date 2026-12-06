@@ -1,4 +1,4 @@
-package dev.servercontrol;
+package dev.nbv;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -17,15 +17,15 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Server-side control of client gameplay settings. The server decides (from /servercontrol) whether fog can be
- * thinned and whether fullbright is allowed; the ServerControl mod on each client enforces it.
+ * Server-side control of client gameplay settings. The server decides (from /nbv) whether fog can be
+ * thinned and whether fullbright is allowed; the NBV mod on each client enforces it.
  */
-public final class ServerControl extends JavaPlugin implements Listener {
-    private static ServerControl instance;
+public final class NBV extends JavaPlugin implements Listener {
+    private static NBV instance;
     /** players whose mod has said hello (registered our channel) */
     final Set<UUID> modded = new HashSet<>();
 
-    public static ServerControl get() { return instance; }
+    public static NBV get() { return instance; }
 
     @Override
     public void onEnable() {
@@ -64,9 +64,9 @@ public final class ServerControl extends JavaPlugin implements Listener {
         Player p = e.getPlayer();
         // the mod registers its channel right as the player joins; give it a few seconds
         Bukkit.getScheduler().runTaskLater(this, () -> {
-            if (!p.isOnline() || hasMod(p) || !requireMod() || p.hasPermission("servercontrol.bypassmod")) return;
+            if (!p.isOnline() || hasMod(p) || !requireMod() || p.hasPermission("nbv.bypassmod")) return;
             String link = getConfig().getString("mod-link", "");
-            p.kick(Txt.c("&cThis server needs the &fServerControl mod&c.\n&7Install it (Fabric, 26.2)"
+            p.kick(Txt.c("&cThis server needs the &fNBV mod&c.\n&7Install it (Fabric, 26.2)"
                     + (link == null || link.isBlank() ? "" : ":\n&f" + link) + "&7, then rejoin."));
         }, 100);
     }
@@ -79,8 +79,8 @@ public final class ServerControl extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender s, Command cmd, String label, String[] args) {
-        if (cmd.getName().equalsIgnoreCase("scupdate")) {
-            s.sendMessage(Txt.c("&7Checking for a new ServerControl build..."));
+        if (cmd.getName().equalsIgnoreCase("nbvupdate")) {
+            s.sendMessage(Txt.c("&7Checking for a new NBV build..."));
             Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
                 String r = Updater.check(this);
                 Bukkit.getScheduler().runTask(this, () -> s.sendMessage(Txt.c(r)));
@@ -90,7 +90,7 @@ public final class ServerControl extends JavaPlugin implements Listener {
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
             reloadConfig();
             pushLocks();
-            s.sendMessage(Txt.c("&aServerControl config reloaded."));
+            s.sendMessage(Txt.c("&aNBV config reloaded."));
             return true;
         }
         if (!(s instanceof Player p)) {

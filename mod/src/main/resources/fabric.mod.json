@@ -1,16 +1,16 @@
 {
 	"schemaVersion": 1,
-	"id": "servercontrol",
+	"id": "nbv",
 	"version": "${version}",
-	"name": "ServerControl",
-	"description": "Lets a server with the ServerControl plugin lock fog and block fullbright. Does nothing anywhere else.",
+	"name": "NBV",
+	"description": "Lets a server with the NBV plugin lock fog and block fullbright. Does nothing anywhere else.",
 	"authors": ["Superdanielguy"],
 	"license": "All-Rights-Reserved",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["dev.servercontrol.mod.ServerControlMod"]
+		"client": ["dev.nbv.mod.NBVMod"]
 	},
-	"mixins": ["servercontrol.mixins.json"],
+	"mixins": ["nbv.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.2",

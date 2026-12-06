@@ -1,4 +1,4 @@
-package dev.servercontrol.mod;
+package dev.nbv.mod;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

@@ -1,4 +1,4 @@
-package dev.servercontrol;
+package dev.nbv;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
