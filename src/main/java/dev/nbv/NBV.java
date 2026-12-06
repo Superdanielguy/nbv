@@ -31,6 +31,9 @@ public final class NBV extends JavaPlugin implements Listener {
     public void onEnable() {
         instance = this;
         saveDefaultConfig();
+        // settings added in newer builds go into an existing config.yml (what's there already is kept)
+        getConfig().options().copyDefaults(true);
+        saveConfig();
         Net.register(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getPluginManager().registerEvents(new Gui(), this);
